@@ -59,8 +59,10 @@ function Home() {
         ) : events.length === 0 ? (
           <p className="text-base-content/70">Noch keine Events vorhanden.</p>
         ) : (
-          // Untereinander, das responsive Grid folgt in #11.
-          <ul className="space-y-4">
+          // Responsives Grid (FR020), mobile first:
+          // 1 Spalte als Standard, 2 Spalten ab md (768 px), 3 Spalten ab lg (1024 px).
+          // Grid-Zeilen sind so hoch wie ihre höchste Karte, jedes <li> füllt seine Zelle.
+          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {events.map((event) => (
               <li key={event.id}>
                 <EventCard event={event} />
