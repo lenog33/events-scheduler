@@ -1,20 +1,13 @@
 import { useEffect, useState } from 'react';
 import { getEvents } from '../api/events.js';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import EventCard from '../components/EventCard.jsx';
 import Spinner from '../components/Spinner.jsx';
 
 // Sortiert Events nach Datum, das früheste zuerst (FR011).
 // sort() verändert das Array, auf dem es aufgerufen wird. Deshalb erst kopieren.
 function sortByDate(events) {
   return [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
-}
-
-// Datum lesbar machen, z.B. "17.03.2027, 15:04"
-function formatDate(isoString) {
-  return new Date(isoString).toLocaleString('de-DE', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  });
 }
 
 function Home() {
@@ -66,14 +59,11 @@ function Home() {
         ) : events.length === 0 ? (
           <p className="text-base-content/70">Noch keine Events vorhanden.</p>
         ) : (
-          // Einfache Liste. In #9 wird jeder Eintrag zur EventCard, in #11 zum Grid.
-          <ul className="space-y-3">
+          // Untereinander, das responsive Grid folgt in #11.
+          <ul className="space-y-4">
             {events.map((event) => (
-              <li key={event.id} className="rounded-box bg-base-200 p-4">
-                <h2 className="text-lg font-semibold">{event.title}</h2>
-                <p className="text-sm text-base-content/70">
-                  <time dateTime={event.date}>{formatDate(event.date)}</time> · {event.location}
-                </p>
+              <li key={event.id}>
+                <EventCard event={event} />
               </li>
             ))}
           </ul>
